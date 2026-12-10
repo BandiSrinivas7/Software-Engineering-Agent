@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sweagent"
+version = "0.1.0"
+description = "Autonomous software engineering agent: investigates code, runs tests, fixes bugs and opens GitHub PRs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.40"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+sweagent = "sweagent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# Deliberate: tool failures must never crash the agent run (BLE001); preexec_fn applies
+# rlimits in a single-threaded child (PLW1509); local timestamps are for run directory names.
+ignore = ["BLE001", "PLW1509", "PLW1510", "DTZ005", "C408"]

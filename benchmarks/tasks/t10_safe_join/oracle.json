@@ -1,0 +1,10 @@
+{
+ "edits": [
+  {
+   "path": "web/paths.py",
+   "old_str": "    target = os.path.abspath(os.path.join(base, user_path))\n    if not target.startswith(os.path.abspath(base)):\n",
+   "new_str": "    root = os.path.realpath(base)\n    target = os.path.realpath(os.path.join(root, user_path))\n    if os.path.commonpath([root, target]) != root:\n"
+  }
+ ],
+ "summary": "startswith() on abspath accepted sibling directories sharing a prefix and never resolved symlinks. Now both paths are resolved with realpath and containment is checked with commonpath."
+}

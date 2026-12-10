@@ -1,0 +1,2 @@
+{"edits": [{"path": "shop/pricing.py", "old_str": "price * percent / 10\n", "new_str": "price * percent / 100\n"}],
+ "summary": "Root cause: apply_discount divided the percentage by 10 instead of 100, so a 20% discount removed 200% of the price. Fixed the divisor; existing tests now pass."}

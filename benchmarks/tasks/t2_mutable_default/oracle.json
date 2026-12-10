@@ -1,0 +1,2 @@
+{"edits": [{"path": "lib/tags.py", "old_str": "def add_tag(tag: str, tags: list = []) -> list:\n    \"\"\"Return a list of tags with `tag` appended.\"\"\"\n", "new_str": "def add_tag(tag: str, tags: list | None = None) -> list:\n    \"\"\"Return a list of tags with `tag` appended.\"\"\"\n    if tags is None:\n        tags = []\n"}],
+ "summary": "Mutable default argument was shared between calls. Switched to a None default created per call."}

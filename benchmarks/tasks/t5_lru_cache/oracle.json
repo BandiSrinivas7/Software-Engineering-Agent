@@ -1,0 +1,15 @@
+{
+ "edits": [
+  {
+   "path": "lib/lru.py",
+   "old_str": "        return self._data.get(key, default)\n",
+   "new_str": "        if key not in self._data:\n            return default\n        self._data.move_to_end(key)\n        return self._data[key]\n"
+  },
+  {
+   "path": "lib/lru.py",
+   "old_str": "        if len(self._data) >= self.capacity:\n            self._data.popitem(last=False)\n        self._data[key] = value\n",
+   "new_str": "        if key in self._data:\n            self._data.move_to_end(key)\n        elif len(self._data) >= self.capacity:\n            self._data.popitem(last=False)\n        self._data[key] = value\n"
+  }
+ ],
+ "summary": "get() never refreshed recency and put() evicted even when overwriting an existing key. get now moves the key to the end; put only evicts when inserting a new key into a full cache."
+}

@@ -1,0 +1,15 @@
+{
+ "edits": [
+  {
+   "path": "billing/invoice.py",
+   "old_str": "def line_total(price: float, qty: int) -> float:",
+   "new_str": "from decimal import ROUND_HALF_UP, Decimal\n\n\ndef line_total(price: float, qty: int) -> float:"
+  },
+  {
+   "path": "billing/invoice.py",
+   "old_str": "    subtotal = sum(line_total(p, q) for p, q in lines)\n    return round(subtotal * (1 + tax_rate), 2)\n",
+   "new_str": "    subtotal = sum(Decimal(str(p)) * q for p, q in lines)\n    total = subtotal * (1 + Decimal(str(tax_rate)))\n    return float(total.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP))\n"
+  }
+ ],
+ "summary": "Binary floating point plus Python's round() gave cent errors (e.g. 2.675 -> 2.67). Money is now computed with Decimal and quantized with ROUND_HALF_UP."
+}

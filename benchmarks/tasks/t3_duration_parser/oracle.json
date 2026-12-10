@@ -1,0 +1,2 @@
+{"edits": [{"path": "lib/duration.py", "old_str": "    match = re.match(r\"(\\d+)([hms])\", text)\n    if not match:\n        raise ValueError(f\"invalid duration: {text!r}\")\n    return int(match.group(1)) * UNITS[match.group(2)]\n", "new_str": "    if not re.fullmatch(r\"(\\d+[hms])+\", text):\n        raise ValueError(f\"invalid duration: {text!r}\")\n    return sum(int(n) * UNITS[u] for n, u in re.findall(r\"(\\d+)([hms])\", text))\n"}],
+ "summary": "re.match only consumed the first token. Now validate the whole string with fullmatch and sum every number+unit pair."}

@@ -1,0 +1,2 @@
+{"edits": [{"path": "lib/paging.py", "old_str": "start = page * per_page", "new_str": "start = (page - 1) * per_page"}],
+ "summary": "paginate treated 1-indexed pages as 0-indexed. Start offset is now (page - 1) * per_page."}

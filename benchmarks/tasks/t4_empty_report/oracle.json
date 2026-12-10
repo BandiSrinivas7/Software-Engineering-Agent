@@ -1,0 +1,2 @@
+{"edits": [{"path": "stats/report.py", "old_str": "    return {\"count\": len(values), \"mean\": mean(values)}", "new_str": "    return {\"count\": len(values), \"mean\": mean(values) if values else 0.0}"}],
+ "summary": "summarize called mean() on an empty list, dividing by zero. It now returns 0.0 for empty datasets; behaviour for non-empty data is unchanged."}

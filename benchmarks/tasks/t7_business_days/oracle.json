@@ -1,0 +1,10 @@
+{
+ "edits": [
+  {
+   "path": "lib/bizdays.py",
+   "old_str": "    while day < end:\n        if day.weekday() > 5:",
+   "new_str": "    while day <= end:\n        if day.weekday() < 5:"
+  }
+ ],
+ "summary": "Two stacked defects: the loop excluded the end date, and the weekday test (> 5) matched only Sundays instead of Monday-Friday (< 5)."
+}

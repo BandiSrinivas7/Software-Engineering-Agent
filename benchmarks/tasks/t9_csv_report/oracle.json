@@ -1,0 +1,10 @@
+{
+ "edits": [
+  {
+   "path": "reports/format.py",
+   "old_str": "    raise ValueError(f\"unsupported format: {fmt}\")",
+   "new_str": "    if fmt == \"csv\":\n        import csv\n        import io\n\n        buf = io.StringIO()\n        writer = csv.DictWriter(buf, fieldnames=keys, lineterminator=\"\\n\")\n        writer.writeheader()\n        writer.writerows(rows)\n        return buf.getvalue().rstrip(\"\\n\")\n    raise ValueError(f\"unsupported format: {fmt}\")"
+  }
+ ],
+ "summary": "Added fmt='csv' using the csv module (header + rows, RFC 4180 quoting, '\\n' separators, no trailing newline). Text format and ValueError behaviour are unchanged."
+}
