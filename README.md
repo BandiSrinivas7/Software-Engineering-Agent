@@ -110,7 +110,7 @@ sweagent doctor --live    # checks git/pytest/SDK/keys and makes ONE tiny API ca
 ```
 
 ## Safety model
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the threat model and design decisions, and [docs/INTERVIEW.md](docs/INTERVIEW.md) for talking points.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the threat model and design decisions.
 
 ## Limitations (stated plainly)
 * The sandbox is process-level; for untrusted repos run inside the provided Docker image (`--network none` if the model call is proxied).
