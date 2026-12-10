@@ -554,8 +554,6 @@ Stated plainly, because they matter:
 | Doc | Contents |
 |---|---|
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Threat model, verification design, trade-offs |
-| [docs/INTERVIEW.md](docs/INTERVIEW.md) | Pitch, likely questions, demo script |
-| [docs/RESUME_AND_POST.md](docs/RESUME_AND_POST.md) | Resume bullets and LinkedIn post templates |
 | [docs/ACTION_PLAN.md](docs/ACTION_PLAN.md) | What to do next, in order |
 
 > 🖼️ Every diagram above is also pre-rendered as a PNG in [`docs/assets/diagrams/`](docs/assets/diagrams) for slides, LinkedIn posts and PDFs.
